@@ -89,6 +89,11 @@ strong { color: #fff; font-weight: 600; }
 
 /* Hero */
 .hero { padding: 96px 24px 72px; }
+.hero-id { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.avatar {
+  width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--accent); box-shadow: 0 0 0 4px rgba(245,197,66,0.12);
+}
 .status {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted);
@@ -263,6 +268,7 @@ h2 { margin-top: 8px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 800;
   .nav-links a { padding: 12px 0; }
   .nav-links .btn { justify-content: center; margin-top: 8px; }
   .hero { padding-top: 64px; }
+  .avatar { width: 72px; height: 72px; }
   .section { padding: 64px 24px; }
   .project { padding: 22px; }
   .skills { grid-template-columns: 1fr; }
