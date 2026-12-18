@@ -67,12 +67,12 @@ export default function Hero() {
           <Row i={0}>I build AI</Row>
           <Row i={1}>
             <motion.span
-              className="relative inline-block h-[0.78em] overflow-hidden rounded-full border border-gold/40 align-middle"
-              initial={reduceMotion ? false : { width: 0 }}
-              animate={{ width: '1.55em' }}
-              transition={{ duration: 0.9, delay: 0.7, ease: [0.2, 0.75, 0.2, 1] }}
+              className="relative inline-block size-[0.82em] shrink-0 overflow-hidden rounded-full border-2 border-gold/70 align-middle transition-transform duration-500 hover:scale-110"
+              initial={reduceMotion ? false : { scale: 0, rotate: -25 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 180, damping: 16, delay: 0.75 }}
             >
-              <img src="/portrait.jpg" alt="Kyaw Tun" className="absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
+              <img src="/face.jpg" alt="Kyaw Tun" width={440} height={440} className="absolute inset-0 h-full w-full object-cover" />
             </motion.span>
             that runs
           </Row>
