@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { BriefcaseBusiness, FileDown, House, Layers, Mail, Menu, User, X } from 'lucide-react'
+import Dock from '@/components/Dock'
 import { GithubIcon, LinkedinIcon } from '@/components/BrandIcons'
-import { GITHUB, LINKEDIN } from '@/data/content'
+import { CV, GITHUB, LINKEDIN } from '@/data/content'
+
+const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+const openUrl = (url: string) => window.open(url, '_blank', 'noopener')
 
 const LINKS = [
   { id: 'work', label: 'Projects' },
@@ -35,7 +39,21 @@ export default function Nav() {
 
   const solid = scrolled || open
 
+  const icon = 'size-[46%]'
+  const dockItems = [
+    { icon: <House className={icon} />, label: 'Home', onClick: () => go('top'), active: active === 'top' },
+    { icon: <BriefcaseBusiness className={icon} />, label: 'Projects', onClick: () => go('work'), active: active === 'work' },
+    { icon: <Layers className={icon} />, label: 'Skills', onClick: () => go('skills'), active: active === 'skills' },
+    { icon: <User className={icon} />, label: 'About', onClick: () => go('about'), active: active === 'about' },
+    { icon: <Mail className={icon} />, label: 'Contact', onClick: () => go('contact'), active: active === 'contact' },
+    { separator: true },
+    { icon: <GithubIcon className="size-[42%]" />, label: 'GitHub', onClick: () => openUrl(GITHUB) },
+    { icon: <LinkedinIcon className="size-[38%]" />, label: 'LinkedIn', onClick: () => openUrl(LINKEDIN) },
+    { icon: <FileDown className={icon} />, label: 'Download CV', onClick: () => openUrl(CV) },
+  ]
+
   return (
+    <>
     <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${solid ? 'border-b border-line bg-ink/90 backdrop-blur-xl' : 'border-b border-transparent'}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
         <a href="#top" onClick={() => setOpen(false)} className="flex items-center gap-2.5 font-semibold tracking-tight">
@@ -43,7 +61,7 @@ export default function Nav() {
           Kyaw Tun
         </a>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex min-[1360px]:hidden">
           {LINKS.map((l) => (
             <a
               key={l.id}
@@ -57,10 +75,10 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid">
+          <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid min-[1360px]:hidden">
             <GithubIcon className="size-[18px]" />
           </a>
-          <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid">
+          <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid min-[1360px]:hidden">
             <LinkedinIcon className="size-4" />
           </a>
           <a href="#contact" className="hidden rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-sm font-medium text-gold transition hover:bg-gold hover:text-ink sm:inline-flex">
@@ -99,5 +117,32 @@ export default function Nav() {
         </nav>
       )}
     </header>
+
+    {/* Wide screens: the dock sits in the empty left margin, top-aligned, never over content */}
+    <nav aria-label="Sections" className="pointer-events-none fixed left-3 top-24 z-40 hidden h-[560px] w-[64px] min-[1360px]:block">
+      <div className="pointer-events-auto">
+        <Dock
+          items={dockItems}
+          position="left"
+          baseItemSize={38}
+          magnification={54}
+          panelHeight={52}
+          gap={7}
+          distance={140}
+          accentColor="#f5c542"
+          className="!left-0 !top-0 ![transform:none]"
+          style={{
+            ['--dock-panel' as string]: 'rgba(20, 18, 14, 0.72)',
+            ['--dock-panel-edge' as string]: 'rgba(255, 240, 200, 0.12)',
+            ['--dock-tile' as string]: 'linear-gradient(180deg, #2a261d 0%, #1a1712 100%)',
+            ['--dock-tile-edge' as string]: 'rgba(255, 240, 200, 0.08)',
+            ['--dock-ink' as string]: '#f3efe6',
+            ['--dock-label' as string]: '#f5c542',
+            ['--dock-label-ink' as string]: '#0c0b09',
+          }}
+        />
+      </div>
+    </nav>
+    </>
   )
 }
