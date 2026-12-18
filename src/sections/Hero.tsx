@@ -57,15 +57,15 @@ export default function Hero() {
             className="text-[clamp(1.35rem,2.3vw,1.85rem)] font-medium tracking-tight text-fg/75"
           />
           </div>
-          <h1 className="mt-3 text-[clamp(2.5rem,5.6vw,4.6rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
-            <span className="block">
-              I build{' '}
+          <h1 className="mt-3 text-[clamp(2.5rem,5.6vw,4.6rem)] max-[359px]:text-[2.1rem] font-semibold leading-[1.04] tracking-[-0.035em]">
+            <span className="block">I build</span>
+            <span className="my-1.5 block whitespace-nowrap">
               <RotatingText
                 texts={['AI agents', 'automations', 'Telegram bots', 'RAG systems']}
                 effect="slide"
                 rotationInterval={2400}
                 staggerDuration={0.02}
-                mainClassName="inline-flex overflow-hidden rounded-2xl bg-gold px-3.5 pb-1.5 text-ink align-baseline"
+                mainClassName="inline-flex flex-nowrap whitespace-nowrap overflow-hidden rounded-2xl bg-gold px-3.5 pb-1.5 text-ink align-baseline"
                 splitLevelClassName="overflow-hidden pb-1"
               />
             </span>
