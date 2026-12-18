@@ -13,6 +13,7 @@
   --color-gold-2: #e0a800;
   --color-gold-soft: #fde68a;
   --color-live: #34d399;
+  --breakpoint-wide: 85rem; /* 1360px: room for the side dock */
   --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;

@@ -1,11 +1,9 @@
+import { motion, type Variants } from 'motion/react'
 import { ArrowDown, Download } from 'lucide-react'
-import LightRays from '@/components/LightRays'
-import SplitText from '@/components/SplitText'
-import RotatingText from '@/components/RotatingText'
-import ShinyText from '@/components/ShinyText'
-import TiltedCard from '@/components/TiltedCard'
+import DotGrid from '@/components/DotGrid'
+import DecryptedText from '@/components/DecryptedText'
 import CountUp from '@/components/CountUp'
-import { CV } from '@/data/content'
+import { CV, projects } from '@/data/content'
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -16,112 +14,111 @@ const stats = [
   { node: <CountUp to={3.8} decimals={1} suffix="+" duration={1.6} />, label: 'GPA' },
 ]
 
+const line: Variants = {
+  hidden: { y: '110%' },
+  show: (i: number) => ({ y: '0%', transition: { duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.2, 0.75, 0.2, 1] } }),
+}
+const fade: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: (d: number) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: d, ease: 'easeOut' } }),
+}
+
+/** One headline row; the inner span slides up from behind a mask. */
+function Row({ i, children, className = '' }: { i: number; children: React.ReactNode; className?: string }) {
+  return (
+    <span className={`block overflow-hidden pb-[0.06em] ${className}`}>
+      <motion.span className="flex items-center justify-center gap-[0.18em]" variants={line} custom={i}>
+        {children}
+      </motion.span>
+    </span>
+  )
+}
+
+const shortName = (name: string) => name.replace('K-Era ', '').replace(' Platform', '')
+
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        {!reduceMotion && <LightRays
-          raysOrigin="top-center"
-          raysColor="#f5c542"
-          raysSpeed={0.8}
-          lightSpread={0.9}
-          rayLength={1.6}
-          followMouse
-          mouseInfluence={0.08}
-          noiseAmount={0.06}
-          distortion={0.04}
-          opacity={0.75}
+    <motion.section id="top" className="relative isolate overflow-hidden" initial={reduceMotion ? 'show' : 'hidden'} animate="show">
+      {/* Interactive gold dot field */}
+      <div className="absolute inset-0 -z-10">
+        <DotGrid
+          dotSize={3}
+          gap={24}
+          baseColor="#2b261a"
+          activeColor="#f5c542"
+          proximity={130}
+          shockRadius={220}
+          shockStrength={4}
+          returnDuration={1.4}
+          mouseInteraction={!reduceMotion}
           className="h-full w-full"
-        />}
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-ink" />
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_45%_at_50%_45%,rgba(12,11,9,0.92),rgba(12,11,9,0.55)_60%,transparent)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </div>
 
-      <div className="mx-auto grid min-h-[100svh] max-w-6xl items-center gap-14 px-6 pb-28 pt-28 lg:grid-cols-[1.4fr_1fr] lg:pt-20">
-        <div>
-          <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-line-2 bg-ink/60 px-3.5 py-1.5 text-[13px] backdrop-blur">
-            <span className="live-dot" />
-            <ShinyText color="#a8a294" shineColor="#fde68a" speed={3.5} text="Open to work · Bangkok" />
-          </div>
+      <div className="mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-6 pb-16 pt-28 text-center">
+        <motion.div variants={fade} custom={0} className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.22em] text-muted">
+          <span className="live-dot" />
+          <DecryptedText text="Kyaw Tun · AI Engineer · Bangkok" animateOn="view" sequential speed={35} revealDirection="start" encryptedClassName="text-gold/70" />
+        </motion.div>
 
-          <div className="mt-8">
-          <SplitText
-            text="Hi, I'm Kyaw Tun."
-            tag="p"
-            splitType="chars"
-            effect="rise"
-            delay={28}
-            duration={0.7}
-            trigger="load"
-            textAlign="left"
-            mask={false}
-            className="text-[clamp(1.35rem,2.3vw,1.85rem)] font-medium tracking-tight text-fg/75"
-          />
-          </div>
-          <h1 className="mt-3 text-[clamp(2.5rem,5.6vw,4.6rem)] max-[359px]:text-[2.1rem] font-semibold leading-[1.04] tracking-[-0.035em]">
-            <span className="block">I build</span>
-            <span className="my-1.5 block whitespace-nowrap">
-              <RotatingText
-                texts={['AI agents', 'automations', 'Telegram bots', 'RAG systems']}
-                effect="slide"
-                rotationInterval={2400}
-                staggerDuration={0.02}
-                mainClassName="inline-flex flex-nowrap whitespace-nowrap overflow-hidden rounded-2xl bg-gold px-3.5 pb-1.5 text-ink align-baseline"
-                splitLevelClassName="overflow-hidden pb-1"
-              />
-            </span>
-            <span className="block">
-              that <span className="serif-accent pr-2 text-gold">run in production.</span>
-            </span>
-          </h1>
+        <h1 className="mt-8 text-[clamp(3rem,8.6vw,8.4rem)] font-semibold leading-[0.95] tracking-[-0.045em] max-[359px]:text-[2.6rem]">
+          <Row i={0}>I build AI</Row>
+          <Row i={1}>
+            <motion.span
+              className="relative inline-block h-[0.78em] overflow-hidden rounded-full border border-gold/40 align-middle"
+              initial={reduceMotion ? false : { width: 0 }}
+              animate={{ width: '1.55em' }}
+              transition={{ duration: 0.9, delay: 0.7, ease: [0.2, 0.75, 0.2, 1] }}
+            >
+              <img src="/portrait.jpg" alt="Kyaw Tun" className="absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
+            </motion.span>
+            that runs
+          </Row>
+          <Row i={2}>
+            <span className="serif-accent pr-[0.08em] text-gold">itself.</span>
+          </Row>
+        </h1>
 
+        <motion.div variants={fade} custom={0.9} className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href="#work" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-soft">
+            View projects <ArrowDown className="size-4 transition group-hover:translate-y-0.5" />
+          </a>
+          <a href={CV} download className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-ink/60 px-5 py-3 font-medium backdrop-blur transition hover:border-gold hover:text-gold">
+            Download CV <Download className="size-4" />
+          </a>
+        </motion.div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a href="#work" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-soft">
-              View projects <ArrowDown className="size-4 transition group-hover:translate-y-0.5" />
-            </a>
-            <a href={CV} download className="inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-3 font-medium transition hover:border-gold hover:text-gold">
-              Download CV <Download className="size-4" />
-            </a>
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]">
-          <TiltedCard
-            imageSrc="/portrait.jpg"
-            altText="Portrait of Kyaw Tun"
-            containerHeight="100%"
-            containerWidth="100%"
-            imageHeight="100%"
-            imageWidth="100%"
-            radius={28}
-            rotateAmplitude={9}
-            scaleOnHover={1.03}
-            glare={0.25}
-            glareColor="#fde68a"
-            showTooltip={false}
-            displayOverlayContent
-            overlayDepth={40}
-            overlayContent={
-              <div className="absolute bottom-4 left-4 rounded-full border border-white/10 bg-ink/70 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-gold backdrop-blur-md">
-                AI Engineer
-              </div>
-            }
-            className="aspect-[3/4]"
-          />
-          <div className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-gold/10 blur-3xl" />
-        </div>
+        {/* Proof, not adjectives: the five apps, all live */}
+        <motion.div variants={fade} custom={1.15} className="mt-14 w-full">
+          <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-dim">Running in production</div>
+          <ul className="mt-4 flex flex-wrap justify-center gap-2">
+            {projects.map((p) => (
+              <li key={p.id}>
+                <a
+                  href={`#project-${p.id}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-line-2 bg-ink/70 px-3.5 py-1.5 text-[13px] text-fg/85 backdrop-blur transition hover:-translate-y-0.5 hover:border-gold/60 hover:text-gold"
+                >
+                  <span className="live-dot !size-1.5" />
+                  {shortName(p.name)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
       </div>
 
-      <div className="mx-auto -mt-12 max-w-6xl px-6 pb-8">
-        <dl className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
+      <motion.div variants={fade} custom={1.3} className="mx-auto max-w-6xl px-6 pb-10">
+        <dl className="grid grid-cols-2 gap-y-6 border-t border-line pt-8 text-center sm:grid-cols-4">
           {stats.map((s, i) => (
-            <div key={i} className={`flex flex-col py-6 pr-6 ${i % 2 ? 'pl-6 border-l border-line' : ''} ${i === 2 ? 'lg:border-l lg:pl-6' : ''} ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''}`}>
+            <div key={i} className="flex flex-col">
               <dt className="order-2 mt-1 text-sm text-muted">{s.label}</dt>
-              <dd className="order-1 text-4xl font-semibold tracking-tight text-fg">{s.node}</dd>
+              <dd className="order-1 text-3xl font-semibold tracking-tight text-fg">{s.node}</dd>
             </div>
           ))}
         </dl>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   )
 }

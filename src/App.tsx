@@ -1,6 +1,10 @@
 import ClickSpark from '@/components/ClickSpark'
 import Nav from '@/sections/Nav'
 import Hero from '@/sections/Hero'
+import HeroClassic from '@/sections/HeroClassic'
+
+// Local comparison: add ?classic to the URL to see the previous home screen
+const classic = new URLSearchParams(window.location.search).has('classic')
 import Marquee from '@/sections/Marquee'
 import Work from '@/sections/Work'
 import Skills from '@/sections/Skills'
@@ -13,7 +17,7 @@ export default function App() {
       <div className="grain">
         <Nav />
         <main>
-          <Hero />
+          {classic ? <HeroClassic /> : <Hero />}
           <Marquee />
           <Work />
           <Skills />

@@ -61,7 +61,7 @@ export default function Nav() {
           Kyaw Tun
         </a>
 
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex min-[1360px]:hidden">
+        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex wide:hidden">
           {LINKS.map((l) => (
             <a
               key={l.id}
@@ -75,10 +75,10 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid min-[1360px]:hidden">
+          <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid wide:hidden">
             <GithubIcon className="size-[18px]" />
           </a>
-          <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid min-[1360px]:hidden">
+          <a href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn" className="hidden size-9 place-items-center rounded-full text-muted transition hover:text-gold sm:grid wide:hidden">
             <LinkedinIcon className="size-4" />
           </a>
           <a href="#contact" className="hidden rounded-full border border-gold/40 bg-gold/10 px-4 py-1.5 text-sm font-medium text-gold transition hover:bg-gold hover:text-ink sm:inline-flex">
@@ -119,7 +119,7 @@ export default function Nav() {
     </header>
 
     {/* Wide screens: the dock sits in the empty left margin, top-aligned, never over content */}
-    <nav aria-label="Sections" className="pointer-events-none fixed left-3 top-24 z-40 hidden h-[560px] w-[64px] min-[1360px]:block">
+    <nav aria-label="Sections" className="pointer-events-none fixed left-3 top-24 z-40 hidden h-[560px] w-[64px] wide:block">
       <div className="pointer-events-auto">
         <Dock
           items={dockItems}

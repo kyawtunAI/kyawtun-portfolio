@@ -33,7 +33,7 @@ function ProjectCard({ p, i }: { p: Project; i: number }) {
       spotlightSize={520}
       className="!rounded-[28px] !border-line !bg-ink-2/80 !p-0"
     >
-      <article className="p-6 sm:p-10">
+      <article id={`project-${p.id}`} className="scroll-mt-24 p-6 sm:p-10">
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-dim">
           <span className="text-gold">{String(i + 1).padStart(2, '0')}</span>
           <span className="h-px w-8 bg-line-2" />
