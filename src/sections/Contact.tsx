@@ -25,7 +25,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative overflow-hidden border-t border-line">
       <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-gold/[0.07] blur-[120px]" />
-      <div className="mx-auto max-w-6xl px-6 pb-36 pt-24">
+      <div className="mx-auto max-w-6xl px-6 pb-12 pt-24">
         <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-dim">
           <span className="text-gold">04</span>
           <span className="h-px w-10 bg-line-2" />
