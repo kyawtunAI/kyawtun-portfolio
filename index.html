@@ -11,17 +11,15 @@
   <meta property="og:url" content="https://kyawtun.k-era.dev/">
   <meta property="og:title" content="Kyaw Tun · AI Engineer · AI Agents & Automation">
   <meta property="og:description" content="Five AI products live in production: n8n automation, Telegram AI bots, multi-agent RAG, and an IEEE InCIT 2026 paper.">
-  <meta name="theme-color" content="#141414">
+  <meta property="og:image" content="https://kyawtun.k-era.dev/shots/subscription.jpg">
+  <meta name="theme-color" content="#101010">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="container nav-inner">
@@ -30,7 +28,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
-        <a href="#contact" class="btn btn-sm btn-primary">Hire me</a>
+        <a href="#contact" class="nav-cta">Hire me</a>
       </nav>
       <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -41,31 +39,37 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero container">
-      <div class="hero-id reveal">
-        <span class="avatar-wrap"><img src="photo.jpg" alt="Kyaw Tun" class="avatar" width="88" height="88"></span>
-        <div class="status"><span class="dot"></span> Open to AI Engineer roles · Bangkok, Thailand · Remote</div>
+      <div class="hero-main">
+        <div class="status reveal"><span class="dot"></span> Open to AI Engineer roles · Bangkok, Thailand · Remote</div>
+        <h1 class="reveal">Hi, I'm Kyaw Tun.<br><span class="grad">I build AI agents &amp; automations that run in production.</span></h1>
+        <p class="lead reveal">AI Engineer focused on <strong>AI automation</strong>, <strong>agentic systems</strong> and <strong>LLM apps</strong>. I take projects from idea to deployment: n8n workflows, Telegram bots, multi-agent RAG and tool-calling assistants, each one live on its own domain.</p>
+        <div class="hero-cta reveal">
+          <a href="#projects" class="btn btn-primary">View projects →</a>
+          <a href="Kyaw_Tun_Resume.pdf" download class="btn btn-ghost">Download CV ↓</a>
+        </div>
+        <div class="hero-social reveal">
+          <a href="https://github.com/kyawtunAI" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/kyaw-tun27" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="roles reveal">
+          <span>AI Engineer</span>
+          <span>AI Agents</span>
+          <span>AI Automation Specialist</span>
+        </div>
       </div>
-      <h1 class="reveal">Hi, I'm Kyaw Tun.<br><span class="grad">I build AI agents &amp; automations that run in production.</span></h1>
-      <p class="lead reveal">AI Engineer focused on <strong>AI automation</strong>, <strong>agentic systems</strong> and <strong>LLM apps</strong>. I take projects from idea to deployment: n8n workflows, Telegram bots, multi-agent RAG and tool-calling assistants, each one live on its own domain.</p>
-      <div class="hero-cta reveal">
-        <a href="#projects" class="btn btn-primary">View projects →</a>
-        <a href="https://github.com/kyawtunAI" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
-        <a href="https://www.linkedin.com/in/kyaw-tun27" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-        <a href="Kyaw_Tun_Resume.pdf" download class="btn btn-ghost">Download CV ↓</a>
-      </div>
-      <div class="roles reveal">
-        <span class="chip chip-accent">AI Engineer</span>
-        <span class="chip chip-accent">AI Agents</span>
-        <span class="chip chip-accent">AI Automation Specialist</span>
-      </div>
-
-      <div class="stats reveal">
-        <div class="stat"><div class="stat-num" data-count="5">5</div><div class="stat-label">AI products live on custom domains</div></div>
-        <div class="stat"><div class="stat-num">IEEE</div><div class="stat-label">InCIT 2026 paper accepted (multi-agent RAG)</div></div>
-        <div class="stat"><div class="stat-num" data-count="2">2</div><div class="stat-label">end-to-end automation platforms (n8n · Telegram)</div></div>
-        <div class="stat"><div class="stat-num" data-count="3.8" data-decimals="1" data-suffix="+">3.8+</div><div class="stat-label">GPA, B.Sc. Digital Innovation Technology</div></div>
-      </div>
+      <figure class="portrait reveal">
+        <img src="portrait.jpg" alt="Kyaw Tun" width="600" height="800">
+      </figure>
     </section>
+
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label">AI products live on custom domains</div></div>
+        <div class="stat"><div class="stat-num">IEEE</div><div class="stat-label">InCIT 2026 paper accepted (multi-agent RAG)</div></div>
+        <div class="stat"><div class="stat-num">2</div><div class="stat-label">end-to-end automation platforms (n8n · Telegram)</div></div>
+        <div class="stat"><div class="stat-num">3.8+</div><div class="stat-label">GPA, B.Sc. Digital Innovation Technology</div></div>
+      </div>
+    </div>
 
     <!-- PROJECTS -->
     <section id="projects" class="section container">
@@ -86,171 +90,196 @@
       <div class="projects">
 
         <!-- 1. SubscriptionAI -->
-        <article class="project featured reveal" data-tags="automation">
-          <div class="project-top">
-            <span class="proj-num">01</span>
-            <div class="badges">
-              <span class="badge badge-n8n">n8n</span>
-              <span class="badge badge-auto">Automation</span>
-              <span class="badge badge-live"><span class="dot"></span>Live</span>
+        <article class="project reveal" data-tags="automation">
+          <a class="shot" href="https://subcheckai.k-era.dev" target="_blank" rel="noopener" aria-label="Open K-Era SubscriptionAI">
+            <img src="shots/subscription.jpg" alt="K-Era SubscriptionAI" loading="lazy" width="1200" height="750">
+          </a>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="proj-num">01</span>
+              <div class="badges">
+                <span class="badge badge-n8n">n8n</span>
+                <span class="badge">Automation</span>
+                <span class="badge badge-live"><span class="dot"></span>Live</span>
+              </div>
             </div>
-          </div>
-          <h3>K-Era SubscriptionAI</h3>
-          <p class="tagline">Subscription &amp; expense automation SaaS, with n8n as the scheduler</p>
-          <p class="desc">Teams lose money on forgotten subscriptions and surprise renewals. This multi-tenant app tracks every SaaS, cloud and AI-API subscription. Scheduled <strong>n8n</strong> workflows send automatic <strong>budget, renewal and monthly-report alerts</strong> to each user's own Telegram bot and email.</p>
-          <div class="flow" aria-label="Automation flow">
-            <span class="node">⏰ n8n schedule</span><span class="arrow">→</span>
-            <span class="node">🔐 secret webhook</span><span class="arrow">→</span>
-            <span class="node">⚙️ Next.js API</span><span class="arrow">→</span>
-            <span class="node">🐘 Neon</span><span class="arrow">→</span>
-            <span class="node">📱 Telegram + 📧 Email</span>
-          </div>
-          <ul class="points">
-            <li>3 n8n workflows: daily budget check, daily renewal check (30/7/1-day buckets) and monthly spend report with month-over-month change</li>
-            <li>n8n only schedules; all logic stays in the backend behind secret-protected cron endpoints</li>
-            <li>Each user's Telegram bot token is encrypted at rest with AES-256-GCM; JWT auth in an httpOnly cookie</li>
-            <li>The app and n8n share one Neon Postgres database in separate schemas, so persistence costs nothing extra</li>
-          </ul>
-          <div class="tech">
-            <span>n8n</span><span>Next.js 16</span><span>TypeScript</span><span>Prisma</span><span>Neon Postgres</span><span>Telegram Bot API</span><span>Resend</span><span>Vercel</span><span>Railway</span>
-          </div>
-          <div class="links">
-            <a href="https://subcheckai.k-era.dev" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo ↗</a>
-            <a href="https://github.com/kyawtunAI/kera-n8n" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+            <h3>K-Era SubscriptionAI</h3>
+            <p class="tagline">Subscription &amp; expense automation SaaS, with n8n as the scheduler</p>
+            <p class="desc">Teams lose money on forgotten subscriptions and surprise renewals. This multi-tenant app tracks every SaaS, cloud and AI-API subscription. Scheduled <strong>n8n</strong> workflows send automatic <strong>budget, renewal and monthly-report alerts</strong> to each user's own Telegram bot and email.</p>
+            <div class="flow" aria-label="Automation flow">
+              <span class="node">⏰ n8n schedule</span><span class="arrow">→</span>
+              <span class="node">🔐 secret webhook</span><span class="arrow">→</span>
+              <span class="node">⚙️ Next.js API</span><span class="arrow">→</span>
+              <span class="node">🐘 Neon</span><span class="arrow">→</span>
+              <span class="node">📱 Telegram + 📧 Email</span>
+            </div>
+            <ul class="points">
+              <li>3 n8n workflows: daily budget check, daily renewal check (30/7/1-day buckets) and monthly spend report with month-over-month change</li>
+              <li>n8n only schedules; all logic stays in the backend behind secret-protected cron endpoints</li>
+              <li>Each user's Telegram bot token is encrypted at rest with AES-256-GCM; JWT auth in an httpOnly cookie</li>
+              <li>The app and n8n share one Neon Postgres database in separate schemas, so persistence costs nothing extra</li>
+            </ul>
+            <div class="tech">
+              <span>n8n</span><span>Next.js 16</span><span>TypeScript</span><span>Prisma</span><span>Neon Postgres</span><span>Telegram Bot API</span><span>Resend</span><span>Vercel</span><span>Railway</span>
+            </div>
+            <div class="links">
+              <a href="https://subcheckai.k-era.dev" target="_blank" rel="noopener" class="link-primary">Live demo ↗</a>
+              <a href="https://github.com/kyawtunAI/kera-n8n" target="_blank" rel="noopener">Source code</a>
+            </div>
           </div>
         </article>
 
         <!-- 2. MLBB -->
-        <article class="project featured reveal" data-tags="automation agents cv">
-          <div class="project-top">
-            <span class="proj-num">02</span>
-            <div class="badges">
-              <span class="badge badge-auto">Automation</span>
-              <span class="badge badge-agent">AI Agent</span>
-              <span class="badge badge-live"><span class="dot"></span>Live</span>
+        <article class="project reveal" data-tags="automation agents cv">
+          <a class="shot" href="https://mlbbautomation.k-era.dev" target="_blank" rel="noopener" aria-label="Open K-Era MLBB Automation Platform">
+            <img src="shots/mlbb.jpg" alt="K-Era MLBB Automation Platform" loading="lazy" width="1200" height="750">
+          </a>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="proj-num">02</span>
+              <div class="badges">
+                <span class="badge">Automation</span>
+                <span class="badge">AI Agent</span>
+                <span class="badge badge-live"><span class="dot"></span>Live</span>
+              </div>
             </div>
-          </div>
-          <h3>K-Era MLBB Automation Platform</h3>
-          <p class="tagline">Turns account screenshots into AI-written listings and runs a Telegram bot that answers buyers 24/7</p>
-          <p class="desc">Automates the whole workflow of reselling game accounts. Sellers upload screenshots. <strong>OCR and computer vision</strong> read the stats and owned skins, an <strong>LLM writes a Burmese sales listing</strong>, the seller publishes it to Telegram in one click, and a <strong>per-seller chatbot</strong> answers buyers from live inventory.</p>
-          <div class="flow" aria-label="Automation flow">
-            <span class="node">📸 Screenshots</span><span class="arrow">→</span>
-            <span class="node">🔍 OCR + CV</span><span class="arrow">→</span>
-            <span class="node">✨ Gemini listing</span><span class="arrow">→</span>
-            <span class="node">📣 Telegram post</span><span class="arrow">→</span>
-            <span class="node">🤖 24/7 buyer bot</span>
-          </div>
-          <ul class="points">
-            <li>Multi-tenant: a supervisor process runs one isolated Telegram bot per seller and starts or stops bots automatically when tokens change</li>
-            <li>A guardrail in code means the chatbot answers only from the live database and never shows Reserved or Sold accounts</li>
-            <li>Hands the conversation to the human seller when it can't answer or the buyer is ready to buy</li>
-            <li>Live in production: Next.js on Vercel, a Dockerized FastAPI backend and bot worker on Railway, Neon Postgres</li>
-          </ul>
-          <div class="tech">
-            <span>FastAPI</span><span>Gemini</span><span>Telegram Bot API</span><span>RapidOCR</span><span>OpenCV</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span><span>Railway</span>
-          </div>
-          <div class="links">
-            <a href="https://mlbbautomation.k-era.dev" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo ↗</a>
-            <a href="https://api.mlbbautomation.k-era.dev/docs" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">API docs</a>
-            <a href="https://github.com/kyawtunAI/mlbb-automation-platform" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+            <h3>K-Era MLBB Automation Platform</h3>
+            <p class="tagline">Turns account screenshots into AI-written listings and runs a Telegram bot that answers buyers 24/7</p>
+            <p class="desc">Automates the whole workflow of reselling game accounts. Sellers upload screenshots. <strong>OCR and computer vision</strong> read the stats and owned skins, an <strong>LLM writes a Burmese sales listing</strong>, the seller publishes it to Telegram in one click, and a <strong>per-seller chatbot</strong> answers buyers from live inventory.</p>
+            <div class="flow" aria-label="Automation flow">
+              <span class="node">📸 Screenshots</span><span class="arrow">→</span>
+              <span class="node">🔍 OCR + CV</span><span class="arrow">→</span>
+              <span class="node">✨ Gemini listing</span><span class="arrow">→</span>
+              <span class="node">📣 Telegram post</span><span class="arrow">→</span>
+              <span class="node">🤖 24/7 buyer bot</span>
+            </div>
+            <ul class="points">
+              <li>Multi-tenant: a supervisor process runs one isolated Telegram bot per seller and starts or stops bots automatically when tokens change</li>
+              <li>A guardrail in code means the chatbot answers only from the live database and never shows Reserved or Sold accounts</li>
+              <li>Hands the conversation to the human seller when it can't answer or the buyer is ready to buy</li>
+              <li>Live in production: Next.js on Vercel, a Dockerized FastAPI backend and bot worker on Railway, Neon Postgres</li>
+            </ul>
+            <div class="tech">
+              <span>FastAPI</span><span>Gemini</span><span>Telegram Bot API</span><span>RapidOCR</span><span>OpenCV</span><span>Next.js</span><span>PostgreSQL</span><span>Docker</span><span>Railway</span>
+            </div>
+            <div class="links">
+              <a href="https://mlbbautomation.k-era.dev" target="_blank" rel="noopener" class="link-primary">Live demo ↗</a>
+              <a href="https://api.mlbbautomation.k-era.dev/docs" target="_blank" rel="noopener">API docs</a>
+              <a href="https://github.com/kyawtunAI/mlbb-automation-platform" target="_blank" rel="noopener">Source code</a>
+            </div>
           </div>
         </article>
 
         <!-- 3. EnterpriseAI -->
         <article class="project reveal" data-tags="agents rag automation">
-          <div class="project-top">
-            <span class="proj-num">03</span>
-            <div class="badges">
-              <span class="badge badge-agent">Multi-agent</span>
-              <span class="badge badge-rag">RAG</span>
-              <span class="badge badge-live"><span class="dot"></span>Live</span>
+          <a class="shot" href="https://enterpriseai.k-era.dev" target="_blank" rel="noopener" aria-label="Open K-Era EnterpriseAI">
+            <img src="shots/enterprise.jpg" alt="K-Era EnterpriseAI" loading="lazy" width="1200" height="750">
+          </a>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="proj-num">03</span>
+              <div class="badges">
+                <span class="badge">Multi-agent</span>
+                <span class="badge">RAG</span>
+                <span class="badge badge-live"><span class="dot"></span>Live</span>
+              </div>
             </div>
-          </div>
-          <h3>K-Era EnterpriseAI</h3>
-          <p class="tagline">A multi-tenant AI workspace for companies</p>
-          <p class="desc">Companies chat with their own documents and get a <strong>source citation on every answer</strong>. AI also plans marketing campaigns and <strong>scores and ranks job applicants</strong> through an ATS pipeline, alongside team tools for leave, messaging and announcements.</p>
-          <div class="flow" aria-label="Agent flow">
-            <span class="node">🛡️ Guardrail</span><span class="arrow">→</span>
-            <span class="node">🧭 Orchestrator</span><span class="arrow">→</span>
-            <span class="node">🧑‍💻 Specialist agent</span><span class="arrow">→</span>
-            <span class="node">✅ Verifier</span>
-          </div>
-          <ul class="points">
-            <li>Rule-based guardrail blocks prompt injection, prompt leaks and cross-tenant requests; a verifier declines answers the documents don't support</li>
-            <li>RAG pipeline: an LLM cleaning agent reformats documents without changing facts, then overlapping chunks, local embeddings, re-ranking and streamed (SSE) answers</li>
-            <li>LLM scoring of applicants' CVs for the ATS pipeline</li>
-            <li>Google Sign-In only; Admin/HR/Marketing/Staff roles enforced on the server; each company's data isolated</li>
-          </ul>
-          <div class="tech">
-            <span>LangGraph</span><span>FastAPI</span><span>Groq</span><span>Chroma</span><span>Neon Postgres</span><span>Google OAuth</span><span>Docker</span><span>Railway</span>
-          </div>
-          <div class="links">
-            <a href="https://enterpriseai.k-era.dev" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo ↗</a>
-            <a href="https://github.com/kyawtunAI/k-era-enterpriseai" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+            <h3>K-Era EnterpriseAI</h3>
+            <p class="tagline">A multi-tenant AI workspace for companies</p>
+            <p class="desc">Companies chat with their own documents and get a <strong>source citation on every answer</strong>. AI also plans marketing campaigns and <strong>scores and ranks job applicants</strong> through an ATS pipeline, alongside team tools for leave, messaging and announcements.</p>
+            <div class="flow" aria-label="Agent flow">
+              <span class="node">🛡️ Guardrail</span><span class="arrow">→</span>
+              <span class="node">🧭 Orchestrator</span><span class="arrow">→</span>
+              <span class="node">🧑‍💻 Specialist agent</span><span class="arrow">→</span>
+              <span class="node">✅ Verifier</span>
+            </div>
+            <ul class="points">
+              <li>Rule-based guardrail blocks prompt injection, prompt leaks and cross-tenant requests; a verifier declines answers the documents don't support</li>
+              <li>RAG pipeline: an LLM cleaning agent reformats documents without changing facts, then overlapping chunks, local embeddings, re-ranking and streamed (SSE) answers</li>
+              <li>LLM scoring of applicants' CVs for the ATS pipeline</li>
+              <li>Google Sign-In only; Admin/HR/Marketing/Staff roles enforced on the server; each company's data isolated</li>
+            </ul>
+            <div class="tech">
+              <span>LangGraph</span><span>FastAPI</span><span>Groq</span><span>Chroma</span><span>Neon Postgres</span><span>Google OAuth</span><span>Docker</span><span>Railway</span>
+            </div>
+            <div class="links">
+              <a href="https://enterpriseai.k-era.dev" target="_blank" rel="noopener" class="link-primary">Live demo ↗</a>
+              <a href="https://github.com/kyawtunAI/k-era-enterpriseai" target="_blank" rel="noopener">Source code</a>
+            </div>
           </div>
         </article>
 
         <!-- 4. ResearchPilot -->
         <article class="project reveal" data-tags="agents rag">
-          <div class="project-top">
-            <span class="proj-num">04</span>
-            <div class="badges">
-              <span class="badge badge-paper">IEEE InCIT 2026</span>
-              <span class="badge badge-agent">Multi-agent</span>
-              <span class="badge badge-live"><span class="dot"></span>Live</span>
+          <a class="shot" href="https://researchpilot.k-era.dev" target="_blank" rel="noopener" aria-label="Open K-Era ResearchPilot">
+            <img src="shots/research.jpg" alt="K-Era ResearchPilot" loading="lazy" width="1200" height="750">
+          </a>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="proj-num">04</span>
+              <div class="badges">
+                <span class="badge badge-paper">IEEE InCIT 2026</span>
+                <span class="badge">Multi-agent</span>
+                <span class="badge badge-live"><span class="dot"></span>Live</span>
+              </div>
             </div>
-          </div>
-          <h3>K-Era ResearchPilot</h3>
-          <p class="tagline">A multi-agent RAG research assistant, backed by a peer-reviewed paper</p>
-          <p class="desc">Upload papers, chat with them with citations, compare them side by side and find <strong>research gaps</strong>. Five LangGraph agents (retrieve → summarize → compare → detect gaps → report) work together. It is the reference implementation of my paper accepted at <strong>IEEE InCIT 2026</strong>.</p>
-          <div class="metrics">
-            <div><b>0.88</b><span>faithfulness</span></div>
-            <div><b>0.80</b><span>Recall@5</span></div>
-            <div><b>0.60 vs 0.40</b><span>multi-agent vs single prompt</span></div>
-          </div>
-          <ul class="points">
-            <li>Parallel per-paper fan-out with LangGraph <span class="mono">Send</span>, then fan-in to a literature-review report</li>
-            <li>Evaluated on 15 papers and a 45-question benchmark with an independent LLM judge</li>
-            <li>Bring your own key: Groq by default, or OpenAI / OpenRouter / Gemini</li>
-          </ul>
-          <div class="tech">
-            <span>LangGraph</span><span>FastAPI</span><span>React</span><span>ChromaDB</span><span>PostgreSQL</span><span>LangSmith</span><span>Docker</span><span>GitHub Actions</span>
-          </div>
-          <div class="links">
-            <a href="https://researchpilot.k-era.dev" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo ↗</a>
-            <a href="https://github.com/kyawtunAI/k-era-researchpilot" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+            <h3>K-Era ResearchPilot</h3>
+            <p class="tagline">A multi-agent RAG research assistant, backed by a peer-reviewed paper</p>
+            <p class="desc">Upload papers, chat with them with citations, compare them side by side and find <strong>research gaps</strong>. Five LangGraph agents (retrieve → summarize → compare → detect gaps → report) work together. It is the reference implementation of my paper accepted at <strong>IEEE InCIT 2026</strong>.</p>
+            <div class="metrics">
+              <div><b>0.88</b><span>faithfulness</span></div>
+              <div><b>0.80</b><span>Recall@5</span></div>
+              <div><b>0.60 vs 0.40</b><span>multi-agent vs single prompt</span></div>
+            </div>
+            <ul class="points">
+              <li>Parallel per-paper fan-out with LangGraph <span class="mono">Send</span>, then fan-in to a literature-review report</li>
+              <li>Evaluated on 15 papers and a 45-question benchmark with an independent LLM judge</li>
+              <li>Bring your own key: Groq by default, or OpenAI / OpenRouter / Gemini</li>
+            </ul>
+            <div class="tech">
+              <span>LangGraph</span><span>FastAPI</span><span>React</span><span>ChromaDB</span><span>PostgreSQL</span><span>LangSmith</span><span>Docker</span><span>GitHub Actions</span>
+            </div>
+            <div class="links">
+              <a href="https://researchpilot.k-era.dev" target="_blank" rel="noopener" class="link-primary">Live demo ↗</a>
+              <a href="https://github.com/kyawtunAI/k-era-researchpilot" target="_blank" rel="noopener">Source code</a>
+            </div>
           </div>
         </article>
 
         <!-- 5. FaceLog -->
         <article class="project reveal" data-tags="cv agents">
-          <div class="project-top">
-            <span class="proj-num">05</span>
-            <div class="badges">
-              <span class="badge badge-cv">Computer Vision</span>
-              <span class="badge badge-agent">Tool-calling AI</span>
-              <span class="badge badge-live"><span class="dot"></span>Live</span>
+          <a class="shot" href="https://facelogaidemo.k-era.dev" target="_blank" rel="noopener" aria-label="Open K-Era FaceLog">
+            <img src="shots/facelog.jpg" alt="K-Era FaceLog" loading="lazy" width="1200" height="750">
+          </a>
+          <div class="project-body">
+            <div class="project-top">
+              <span class="proj-num">05</span>
+              <div class="badges">
+                <span class="badge">Computer Vision</span>
+                <span class="badge">Tool-calling AI</span>
+                <span class="badge badge-live"><span class="dot"></span>Live</span>
+              </div>
             </div>
-          </div>
-          <h3>K-Era FaceLog</h3>
-          <p class="tagline">Face-recognition attendance with a liveness check and a bilingual AI assistant</p>
-          <p class="desc">Staff register with a short <strong>liveness video</strong> (blink and head turns) and then scan to check in. The owner's <strong>AI assistant</strong> answers attendance questions in English or Burmese by calling 6 fixed read-only tools. It never writes SQL and never sees faces.</p>
-          <div class="metrics">
-            <div><b>~0.9 s</b><span>warm scan on Vercel</span></div>
-            <div><b>10 / 10</b><span>assistant eval score</span></div>
-            <div><b>7 days</b><span>automatic data deletion</span></div>
-          </div>
-          <ul class="points">
-            <li>MediaPipe liveness runs in the browser; OpenCV YuNet + SFace embeddings matched in pgvector on the server</li>
-            <li>Secured API: row-level security on all tables, signed demo sessions, Postgres-backed rate limits; 88 unit tests in CI</li>
-            <li>Full version in progress: multi-tenant SaaS with HMAC-signed rotating QR codes, MiniFASNet anti-spoofing and a LangGraph assistant</li>
-          </ul>
-          <div class="tech">
-            <span>OpenCV</span><span>MediaPipe</span><span>pgvector</span><span>Groq tool calling</span><span>FastAPI</span><span>Next.js 16</span><span>Supabase</span><span>Vercel</span>
-          </div>
-          <div class="links">
-            <a href="https://facelogaidemo.k-era.dev" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live demo ↗</a>
-            <a href="https://github.com/kyawtunAI/k-era-facelog-demo" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Source code</a>
+            <h3>K-Era FaceLog</h3>
+            <p class="tagline">Face-recognition attendance with a liveness check and a bilingual AI assistant</p>
+            <p class="desc">Staff register with a short <strong>liveness video</strong> (blink and head turns) and then scan to check in. The owner's <strong>AI assistant</strong> answers attendance questions in English or Burmese by calling 6 fixed read-only tools. It never writes SQL and never sees faces.</p>
+            <div class="metrics">
+              <div><b>~0.9 s</b><span>warm scan on Vercel</span></div>
+              <div><b>10 / 10</b><span>assistant eval score</span></div>
+              <div><b>7 days</b><span>automatic data deletion</span></div>
+            </div>
+            <ul class="points">
+              <li>MediaPipe liveness runs in the browser; OpenCV YuNet + SFace embeddings matched in pgvector on the server</li>
+              <li>Secured API: row-level security on all tables, signed demo sessions, Postgres-backed rate limits; 88 unit tests in CI</li>
+              <li>Full version in progress: multi-tenant SaaS with HMAC-signed rotating QR codes, MiniFASNet anti-spoofing and a LangGraph assistant</li>
+            </ul>
+            <div class="tech">
+              <span>OpenCV</span><span>MediaPipe</span><span>pgvector</span><span>Groq tool calling</span><span>FastAPI</span><span>Next.js 16</span><span>Supabase</span><span>Vercel</span>
+            </div>
+            <div class="links">
+              <a href="https://facelogaidemo.k-era.dev" target="_blank" rel="noopener" class="link-primary">Live demo ↗</a>
+              <a href="https://github.com/kyawtunAI/k-era-facelog-demo" target="_blank" rel="noopener">Source code</a>
+            </div>
           </div>
         </article>
       </div>
@@ -263,36 +292,36 @@
         <h2>What I work with</h2>
         <p>Tools I have used in shipped projects, not just in tutorials.</p>
       </div>
-      <div class="skills">
-        <div class="skill-card reveal">
+      <div class="skills reveal">
+        <div class="skill">
           <h4>⚡ AI Automation</h4>
           <p>n8n · low-code / no-code workflows · Telegram Bot API · webhooks · scheduled jobs / cron · Resend email · background workers · multi-tenant bot supervisors</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>🤖 AI Agents &amp; LLMs</h4>
           <p>LangGraph · LangChain · CrewAI · MCP · tool calling · guardrails &amp; verifiers · prompt engineering · LLM evaluation · Groq · Gemini · OpenAI API · Ollama</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>📚 RAG &amp; Data</h4>
           <p>ChromaDB · pgvector · embeddings · re-ranking · citation-grounded answers · PostgreSQL · Neon · Supabase · Redis · Prisma · SQLAlchemy</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>👁️ Computer Vision</h4>
           <p>OpenCV (YuNet, SFace) · MediaPipe · MiniFASNet anti-spoofing · RapidOCR · liveness detection</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>🧱 Full-stack</h4>
           <p>Python · FastAPI · Pydantic · pytest · TypeScript · Node.js · Next.js · React · Vite · Tailwind CSS · shadcn/ui · REST APIs · JWT / OAuth</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>☁️ Deploy &amp; DevOps</h4>
           <p>Docker · Vercel · Railway · Render · Cloudflare DNS · GitHub Actions CI/CD · LangSmith tracing · custom domains &amp; SSL</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>🧠 ML &amp; Deep Learning</h4>
           <p>scikit-learn · TensorFlow · PyTorch · Hugging Face Transformers</p>
         </div>
-        <div class="skill-card reveal">
+        <div class="skill">
           <h4>🛠️ AI Coding Agents</h4>
           <p>Claude Code · Cursor · Codex. I use them to ship faster, and I review and test what they write</p>
         </div>
@@ -352,7 +381,7 @@
             <span class="ci-label">Phone</span><span class="ci-value">098 372 3700</span>
           </a>
         </div>
-        <div class="hero-cta">
+        <div class="contact-cta">
           <a href="mailto:tunktkyaw@gmail.com" class="btn btn-primary">Email me</a>
           <a href="Kyaw_Tun_Resume.pdf" download class="btn btn-ghost">Download CV ↓</a>
           <button class="btn btn-ghost" id="copy-email" type="button">Copy email</button>
