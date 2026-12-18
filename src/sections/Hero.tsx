@@ -58,16 +58,25 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-6 pb-16 pt-28 text-center">
-        <motion.div variants={fade} custom={0} className="flex items-center gap-3 font-mono text-[12px] uppercase tracking-[0.22em] text-muted">
+        <motion.div
+          className="relative mb-7 lg:hidden"
+          initial={reduceMotion ? false : { scale: 0, rotate: -25 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 16, delay: 0.2 }}
+        >
+          <img src="/face.jpg" alt="Kyaw Tun" width={440} height={440} className="size-32 rounded-full border-2 border-gold/70 object-cover" />
+          <span className="absolute bottom-2 right-2 grid size-5 place-items-center rounded-full bg-ink"><span className="live-dot" /></span>
+        </motion.div>
+        <motion.div variants={fade} custom={0} className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted max-[359px]:text-[10px] max-[359px]:tracking-[0.08em] sm:text-[12px] sm:tracking-[0.22em]">
           <span className="live-dot" />
           <DecryptedText text="Kyaw Tun · AI Engineer · Bangkok" animateOn="view" sequential speed={35} revealDirection="start" encryptedClassName="text-gold/70" />
         </motion.div>
 
-        <h1 className="mt-8 text-[clamp(3rem,8.6vw,8.4rem)] font-semibold leading-[0.95] tracking-[-0.045em] max-[359px]:text-[2.6rem]">
+        <h1 className="mt-8 text-[min(15vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] lg:text-[clamp(3rem,8.6vw,8.4rem)]">
           <Row i={0}>I build AI</Row>
           <Row i={1}>
             <motion.span
-              className="relative inline-block size-[0.82em] shrink-0 overflow-hidden rounded-full border-2 border-gold/70 align-middle transition-transform duration-500 hover:scale-110"
+              className="relative hidden size-[0.82em] shrink-0 lg:inline-block overflow-hidden rounded-full border-2 border-gold/70 align-middle transition-transform duration-500 hover:scale-110"
               initial={reduceMotion ? false : { scale: 0, rotate: -25 }}
               animate={{ scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 180, damping: 16, delay: 0.75 }}
