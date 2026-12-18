@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0c0b09;
+  --color-ink-2: #14120e;
+  --color-ink-3: #1c1913;
+  --color-line: rgb(255 240 200 / 0.09);
+  --color-line-2: rgb(255 240 200 / 0.18);
+  --color-fg: #f3efe6;
+  --color-muted: #a8a294;
+  --color-dim: #6f6a5e;
+  --color-gold: #f5c542;
+  --color-gold-2: #e0a800;
+  --color-gold-soft: #fde68a;
+  --color-live: #34d399;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--color-gold); color: var(--color-ink); }
+
+/* Film grain over everything: kills the flat "template" look */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.serif-accent { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+
+/* Live dot */
+.live-dot { width: 7px; height: 7px; border-radius: 9999px; background: var(--color-live); animation: live 2s infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgb(52 211 153 / .6); } 70% { box-shadow: 0 0 0 8px rgb(52 211 153 / 0); } 100% { box-shadow: 0 0 0 0 rgb(52 211 153 / 0); } }
+
+/* Pipeline: a packet of light travels the wire, each node lights as it passes */
+.pipe { --n: 5; --dur: calc(var(--n) * 0.9s); }
+.pipe-wire { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, var(--color-line-2) 8%, var(--color-line-2) 92%, transparent); }
+.pipe-packet {
+  position: absolute; top: 50%; left: 0; width: 72px; height: 2px; margin-top: -1px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), #fff8dc);
+  box-shadow: 0 0 12px 2px rgb(245 197 66 / .55);
+  animation: packet var(--dur) linear infinite;
+}
+@keyframes packet { from { transform: translateX(-80px); } to { transform: translateX(var(--w, 900px)); } }
+.pipe-node { animation: nodeLit var(--dur) linear infinite; animation-delay: calc(var(--i) * var(--dur) / var(--n) - 0.15s); }
+@keyframes nodeLit {
+  0%, 16%, 100% { border-color: var(--color-line-2); color: var(--color-muted); box-shadow: none; }
+  4% { border-color: rgb(245 197 66 / .9); color: var(--color-gold-soft); box-shadow: 0 0 22px -4px rgb(245 197 66 / .6); }
+}
+
+/* Screenshot frame sheen on hover */
+.shot img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.shot:hover img { transform: scale(1.035); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .live-dot, .pipe-packet, .pipe-node { animation: none !important; }
+  .pipe-packet { display: none; }
+}
