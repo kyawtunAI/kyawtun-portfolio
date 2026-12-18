@@ -1,19 +1,19 @@
-import { ArrowDown, ArrowUpRight, Download } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import LightRays from '@/components/LightRays'
 import SplitText from '@/components/SplitText'
 import RotatingText from '@/components/RotatingText'
 import ShinyText from '@/components/ShinyText'
 import TiltedCard from '@/components/TiltedCard'
 import CountUp from '@/components/CountUp'
-import { CV, GITHUB, LINKEDIN } from '@/data/content'
+import { CV } from '@/data/content'
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const stats = [
-  { node: <CountUp to={5} duration={1.4} />, label: 'AI products live on custom domains' },
-  { node: <span>IEEE</span>, label: 'InCIT 2026 paper accepted (multi-agent RAG)' },
-  { node: <CountUp to={2} duration={1.4} />, label: 'end-to-end automation platforms (n8n · Telegram)' },
-  { node: <CountUp to={3.8} decimals={1} suffix="+" duration={1.6} />, label: 'GPA, B.Sc. Digital Innovation Technology' },
+  { node: <CountUp to={5} duration={1.4} />, label: 'live AI products' },
+  { node: <span>IEEE</span>, label: 'InCIT 2026 paper' },
+  { node: <CountUp to={2} duration={1.4} />, label: 'automation platforms' },
+  { node: <CountUp to={3.8} decimals={1} suffix="+" duration={1.6} />, label: 'GPA' },
 ]
 
 export default function Hero() {
@@ -40,7 +40,7 @@ export default function Hero() {
         <div>
           <div className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-line-2 bg-ink/60 px-3.5 py-1.5 text-[13px] backdrop-blur">
             <span className="live-dot" />
-            <ShinyText color="#a8a294" shineColor="#fde68a" speed={3.5} text="Open to AI Engineer roles · Bangkok, Thailand · Remote" />
+            <ShinyText color="#a8a294" shineColor="#fde68a" speed={3.5} text="Open to work · Bangkok" />
           </div>
 
           <div className="mt-8">
@@ -74,23 +74,14 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-7 max-w-xl text-[1.08rem] leading-relaxed text-muted">
-            AI Engineer focused on <b className="font-medium text-fg">AI automation</b>, <b className="font-medium text-fg">agentic systems</b> and{' '}
-            <b className="font-medium text-fg">LLM apps</b>. I take projects from idea to deployment: n8n workflows, Telegram bots, multi-agent RAG and tool-calling
-            assistants, each one live on its own domain.
-          </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-10 flex flex-wrap items-center gap-3">
             <a href="#work" className="group inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-ink transition hover:bg-gold-soft">
               View projects <ArrowDown className="size-4 transition group-hover:translate-y-0.5" />
             </a>
             <a href={CV} download className="inline-flex items-center gap-2 rounded-full border border-line-2 px-5 py-3 font-medium transition hover:border-gold hover:text-gold">
               Download CV <Download className="size-4" />
             </a>
-            <div className="ml-1 flex items-center gap-4 text-sm text-muted">
-              <a href={GITHUB} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-fg">GitHub <ArrowUpRight className="size-3.5" /></a>
-              <a href={LINKEDIN} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:text-fg">LinkedIn <ArrowUpRight className="size-3.5" /></a>
-            </div>
           </div>
         </div>
 
@@ -111,9 +102,8 @@ export default function Hero() {
             displayOverlayContent
             overlayDepth={40}
             overlayContent={
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/10 bg-ink/70 p-4 backdrop-blur-md">
-                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">AI Engineer</div>
-                <div className="mt-1 text-sm text-fg/90">AI Agents · AI Automation Specialist</div>
+              <div className="absolute bottom-4 left-4 rounded-full border border-white/10 bg-ink/70 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-gold backdrop-blur-md">
+                AI Engineer
               </div>
             }
             className="aspect-[3/4]"
@@ -126,7 +116,7 @@ export default function Hero() {
         <dl className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
           {stats.map((s, i) => (
             <div key={i} className={`flex flex-col py-6 pr-6 ${i % 2 ? 'pl-6 border-l border-line' : ''} ${i === 2 ? 'lg:border-l lg:pl-6' : ''} ${i >= 2 ? 'border-t border-line lg:border-t-0' : ''}`}>
-              <dt className="order-2 mt-1 text-sm leading-snug text-muted">{s.label}</dt>
+              <dt className="order-2 mt-1 text-sm text-muted">{s.label}</dt>
               <dd className="order-1 text-4xl font-semibold tracking-tight text-fg">{s.node}</dd>
             </div>
           ))}
