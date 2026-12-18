@@ -107,7 +107,7 @@ h1 {
   font-weight: 700; letter-spacing: -0.03em; max-width: 920px;
 }
 .grad {
-  background: linear-gradient(90deg, var(--accent), var(--accent-2) 60%, var(--pink));
+  background: linear-gradient(90deg, #f5c542, #d4a017 30%, #fde68a 60%, #f5c542);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .lead { margin-top: 24px; font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 720px; }
@@ -277,4 +277,78 @@ h2 { margin-top: 8px; font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 700;
   .contact-grid { grid-template-columns: 1fr; }
   .footer { flex-direction: column; gap: 6px; }
   .project-top { align-items: flex-start; }
+}
+
+/* ===================== Animations ===================== */
+/* Reading progress bar */
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 100; height: 3px; width: 100%;
+  transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #f5c542, #e0a800);
+  box-shadow: 0 0 10px rgba(245,197,66,0.6);
+}
+/* Nav gains a shadow after scrolling */
+.nav { transition: box-shadow .3s, background .3s; }
+.nav.scrolled { box-shadow: 0 8px 30px -12px rgba(0,0,0,0.8); background: rgba(20,20,20,0.9); }
+
+/* Drifting background glow */
+.bg-glow { animation: glowDrift 14s ease-in-out infinite alternate; }
+@keyframes glowDrift {
+  0%   { transform: translateX(-50%) translateY(0) scale(1); opacity: .85; }
+  100% { transform: translateX(-44%) translateY(50px) scale(1.15); opacity: 1; }
+}
+
+/* Gold heading shimmer */
+.grad { background-size: 200% auto; animation: shimmer 7s linear infinite; }
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* Rotating gold ring around the photo */
+.avatar-wrap { position: relative; display: inline-block; border-radius: 50%; flex: none; line-height: 0; }
+.avatar-wrap::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(#f5c542, rgba(245,197,66,0) 30%, rgba(245,197,66,0) 55%, #e0a800 80%, #f5c542);
+  animation: spin 5s linear infinite;
+}
+.avatar-wrap .avatar { position: relative; border-color: var(--bg); box-shadow: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Flow diagrams: each step lights up in turn, like data moving through */
+.flow .node { animation: nodeGlow 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.45s); }
+.flow .arrow { display: inline-block; animation: arrowNudge 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.45s + 0.22s); }
+@keyframes nodeGlow {
+  0%, 22%, 100% { border-color: var(--border); box-shadow: none; color: inherit; }
+  8% { border-color: rgba(245,197,66,0.8); box-shadow: 0 0 16px -3px rgba(245,197,66,0.55); color: #f5c542; }
+}
+@keyframes arrowNudge {
+  0%, 20%, 100% { transform: translateX(0); opacity: .6; }
+  8% { transform: translateX(4px); opacity: 1; }
+}
+
+/* Mouse-following spotlight on cards */
+.project, .skill-card { --mx: 50%; --my: 50%; }
+.project::after, .skill-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(245,197,66,0.09), transparent 60%);
+  opacity: 0; transition: opacity .3s;
+}
+.skill-card { position: relative; }
+.project:hover::after, .skill-card:hover::after { opacity: 1; }
+
+/* Light sweep across gold buttons */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+}
+.btn-primary:hover::after { animation: sweep .75s ease; }
+@keyframes sweep { to { left: 130%; } }
+
+/* Live badge dot already pulses; give tech tags a small lift */
+.tech span { transition: border-color .2s, color .2s, transform .2s; }
+.tech span:hover { border-color: rgba(245,197,66,0.5); color: var(--accent); transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow, .grad, .avatar-wrap::before, .flow .node, .flow .arrow, .btn-primary:hover::after { animation: none !important; }
+  .progress { display: none; }
 }

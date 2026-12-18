@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
@@ -41,7 +42,7 @@
     <!-- HERO -->
     <section class="hero container">
       <div class="hero-id reveal">
-        <img src="photo.jpg" alt="Kyaw Tun" class="avatar" width="88" height="88">
+        <span class="avatar-wrap"><img src="photo.jpg" alt="Kyaw Tun" class="avatar" width="88" height="88"></span>
         <div class="status"><span class="dot"></span> Open to AI Engineer roles · Bangkok, Thailand · Remote</div>
       </div>
       <h1 class="reveal">Hi, I'm Kyaw Tun.<br><span class="grad">I build AI agents &amp; automations that run in production.</span></h1>
@@ -59,10 +60,10 @@
       </div>
 
       <div class="stats reveal">
-        <div class="stat"><div class="stat-num">5</div><div class="stat-label">AI products live on custom domains</div></div>
+        <div class="stat"><div class="stat-num" data-count="5">5</div><div class="stat-label">AI products live on custom domains</div></div>
         <div class="stat"><div class="stat-num">IEEE</div><div class="stat-label">InCIT 2026 paper accepted (multi-agent RAG)</div></div>
-        <div class="stat"><div class="stat-num">2</div><div class="stat-label">end-to-end automation platforms (n8n · Telegram)</div></div>
-        <div class="stat"><div class="stat-num">3.8+</div><div class="stat-label">GPA, B.Sc. Digital Innovation Technology</div></div>
+        <div class="stat"><div class="stat-num" data-count="2">2</div><div class="stat-label">end-to-end automation platforms (n8n · Telegram)</div></div>
+        <div class="stat"><div class="stat-num" data-count="3.8" data-decimals="1" data-suffix="+">3.8+</div><div class="stat-label">GPA, B.Sc. Digital Innovation Technology</div></div>
       </div>
     </section>
 
